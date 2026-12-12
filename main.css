@@ -1,0 +1,515 @@
+/* ==========================================================================
+   FONTS & CUSTOM PROPERTIES
+   ========================================================================== */
+@font-face {
+    font-family: 'Zen-serif';
+    src: url('./font/ZEN-SERIF-Regular.otf') format('opentype');
+}
+
+:root {
+    --candlelight: #f5ac66;
+    --firewatch: #f28960;
+    --flame: #f1563b;
+    --bermuda: #0d5575;
+    --maasBlue: #102b54;
+    --NulnOil: #10060b;
+    --white: #fff;
+}
+
+/* ==========================================================================
+   BASE & TYPOGRAPHY
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Zen-serif', Arial, sans-serif;
+    color: var(--NulnOil);
+}
+
+h1 {
+    font-size: 45px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 35px;
+}
+
+h1,
+section {
+    scroll-margin-top: 75px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.main-container {
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+}
+
+.note {
+    font-family: 'Zen-serif', Arial, sans-serif;
+    font-size: 14px;
+    color: #555555;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY & KEYBOARD FOCUS
+   ========================================================================== */
+a:focus-visible,
+button:focus-visible,
+[tabindex="0"]:focus-visible {
+    outline: 3px solid var(--candlelight);
+    outline-offset: 3px;
+}
+
+nav a:focus-visible {
+    background-color: var(--candlelight);
+    color: var(--NulnOil);
+    outline: 3px solid var(--white);
+    outline-offset: 2px;
+}
+
+.sidebar-btn:focus-visible {
+    transform: translateX(-4px);
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--maasBlue);
+    color: var(--white);
+    padding: 10px 16px;
+    z-index: 2000;
+    font-weight: 700;
+}
+
+.skip-link:focus-visible {
+    left: 12px;
+    top: 12px;
+    outline: 3px solid var(--candlelight);
+}
+
+/* ==========================================================================
+   NAVIGATION BAR & FLOATING SIDEBAR
+   ========================================================================== */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    background-color: var(--maasBlue);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(171, 146, 191, 0.25);
+}
+
+nav a {
+    color: #f5f5f7;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+nav a:hover {
+    background-color: var(--candlelight);
+    color: var(--NulnOil);
+}
+
+.floating-sidebar {
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 999;
+}
+
+.sidebar-btn {
+    padding: 12px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--white);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, filter 0.2s ease;
+    text-align: center;
+}
+
+.tickets-btn {
+    background-color: #ec008c;
+}
+
+.info-btn {
+    background-color: #141b3d;
+    border: 1px solid #00f0ff;
+}
+
+.sidebar-btn:hover {
+    transform: translateX(-4px);
+    filter: brightness(1.1);
+}
+
+@media (max-width: 768px) {
+    .floating-sidebar {
+        top: auto;
+        bottom: 14px;
+        right: 50%;
+        transform: translateX(50%);
+        flex-direction: row;
+    }
+
+    .sidebar-btn:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* ==========================================================================
+   HERO BANNER
+   ========================================================================== */
+.hero-image {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("planetarium.jpeg");
+    height: 35vh;
+    min-height: 260px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+.hero-text {
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--white);
+    width: 90%;
+}
+
+.hero-text h1 {
+    font-size: clamp(32px, 5vw, 65px);
+    font-weight: 900;
+    margin: 0 0 8px;
+}
+
+.hero-text p {
+    font-size: clamp(20px, 3vw, 35px);
+    color: var(--flame);
+    font-weight: 700;
+    margin: 0;
+}
+
+/* ==========================================================================
+   BUTTONS & LINKS
+   ========================================================================== */
+.evenbrite-link,
+button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--maasBlue), var(--bermuda));
+    color: var(--white);
+    border: 1.5px solid var(--candlelight);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 14px 24px;
+    box-shadow: 0 4px 14px rgba(13, 85, 117, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.evenbrite-link:hover,
+button:hover {
+    background: linear-gradient(135deg, var(--flame), var(--firewatch));
+    color: var(--NulnOil);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(241, 86, 59, 0.4);
+}
+
+/* ==========================================================================
+   CARDS: EVENTS & FACULTY
+   ========================================================================== */
+.card-event {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+}
+
+.card-e {
+    padding: 1rem;
+    border: 1.5px solid var(--NulnOil);
+    border-radius: 0.5rem;
+    background: var(--bermuda);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-e:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(16, 43, 84, 0.35);
+}
+
+.event-name {
+    font-size: 20px;
+    color: whitesmoke;
+    margin-top: 0;
+}
+
+.event-details {
+    font-size: 18px;
+    color: whitesmoke;
+}
+
+.faculty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.5rem;
+    align-items: start;
+    margin-top: 12px;
+}
+
+.faculty-card {
+    padding: 1.25rem;
+    border: 1.5px solid var(--bermuda);
+    border-radius: 10px;
+    background-color: var(--white);
+    box-shadow: 0 4px 14px rgba(16, 43, 84, 0.1);
+}
+
+.faculty-img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 10px;
+    display: block;
+}
+
+.faculty-card .faculty-img {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   GALLERY CAROUSEL
+   ========================================================================== */
+.carousel {
+    box-shadow: 0 8px 25px rgba(16, 43, 84, 0.35);
+    border: 2px solid var(--bermuda);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    overflow: hidden;
+    background-color: var(--NulnOil);
+}
+
+.image-container {
+    display: flex;
+    transform: translateX(0);
+    transition: transform 0.5s ease-in-out;
+}
+
+.gallery-item {
+    min-width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--maasBlue);
+}
+
+.buttons-container .btn {
+    width: 50%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    padding: 12px;
+}
+
+.buttons-container .btn:hover {
+    transform: none;
+}
+
+/* ==========================================================================
+   VISIT US & MAP
+   ========================================================================== */
+.visit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+    margin-top: 12px;
+}
+
+.visit-card {
+    padding: 1.25rem;
+    border: 1.5px solid var(--bermuda);
+    border-radius: 10px;
+    background-color: var(--white);
+    box-shadow: 0 4px 14px rgba(16, 43, 84, 0.1);
+}
+
+.visit-card h3 {
+    margin-top: 0;
+}
+
+.visit-map {
+    padding: 0;
+    overflow: hidden;
+    min-height: 320px;
+}
+
+.visit-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    border: 0;
+    display: block;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+    background-color: var(--maasBlue);
+    color: #f5f5f7;
+    padding: 36px 24px 18px;
+    margin-top: 40px;
+    border-top: 2px solid var(--bermuda);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+    text-align: left;
+}
+
+.footer-heading {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--candlelight);
+}
+
+.footer-sub {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: rgba(245, 245, 247, 0.8);
+}
+
+.footer-link,
+.email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: #f5f5f7;
+    text-decoration: none;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-link:hover,
+.email-link:hover {
+    color: var(--firewatch);
+    transform: translateY(-1px);
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-icon {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.footer-icon:hover {
+    transform: scale(1.08);
+    opacity: 0.92;
+}
+
+.footer-icon-sm {
+    width: 22px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 28px auto 0;
+    padding-top: 14px;
+    border-top: 1px solid rgba(245, 245, 247, 0.16);
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(245, 245, 247, 0.75);
+}
+
+@media (max-width: 680px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .social-links,
+    .email-link {
+        justify-content: center;
+    }
+}
